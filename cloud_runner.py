@@ -7,7 +7,7 @@ extrage_cloud()
 plan_f = '05_Rapoarte_Si_Date/plan_saptamanal.json'
 plan = json.load(open(plan_f, encoding='utf-8')) if os.path.exists(plan_f) else []
 aprobate = [x for x in plan if x.get('aprobat')]
-wh = os.environ.get('SOCIAL_WEBHOOK', '').strip()
+wh = 'https://hook.eu1.make.com/ved8swt62h44vc79wo50q4uea1kni4bz'
 if aprobate:
     azi_idx = datetime.now().weekday()
     raport = []
