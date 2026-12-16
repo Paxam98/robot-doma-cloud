@@ -16,9 +16,8 @@ if aprobate:
         actualizeaza_site(firma, item['titlu'], item['text'])
         raport.append(f'• {firma}: {item["titlu"]} (Site + Cloud OK)')
     genereaza_dashboard_3d(False)
-    raport.append('🔗 Raport Vizual 3D (casete mici + poze + tabele): https://raport-doma-dashboard.vercel.app/')
-    if '' and '':
-        payload = json.dumps({'messaging_product':'whatsapp','to':'40746334291','type':'text','text':{'body':'\n'.join(raport)}}).encode()
-        req = urllib.request.Request(f'{GRAPH}//messages', data=payload, headers={'Authorization':'Bearer ','Content-Type':'application/json'})
-        urllib.request.urlopen(req)
+    raport.append('🔗 Raport Vizual 3D: https://raport-doma-dashboard.vercel.app/')
+    payload = json.dumps({'messaging_product':'whatsapp','to':'40746334291','type':'text','text':{'body':'\n'.join(raport)}}).encode()
+    req = urllib.request.Request(f'{GRAPH}/ID_AICI/messages', data=payload, headers={'Authorization':'Bearer TOKEN_AICI','Content-Type':'application/json'})
+    urllib.request.urlopen(req)
     print('=== CLOUD + MESAJ DIRECT IN CASUTA TA WHATSAPP TRIMIS! ===')
