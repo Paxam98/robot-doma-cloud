@@ -2,22 +2,19 @@ import os, json, urllib.request
 from datetime import datetime
 from update_site_zilnic import actualizeaza_site
 from raport_premium import genereaza_dashboard_3d
-GRAPH = 'https://graph.facebook.' + 'com/v19.0'
 plan_f = '05_Rapoarte_Si_Date/plan_saptamanal.json'
 plan = json.load(open(plan_f, encoding='utf-8')) if os.path.exists(plan_f) else []
 aprobate = [x for x in plan if x.get('aprobat')]
 if aprobate:
     azi_idx = datetime.now().weekday()
-    raport = [f'📊 RAPORT ZILNIC CLOUD ({datetime.now().strftime("%d.%m.%Y")}):']
+    raport = []
     for firma in ['Scoala_Doma', 'DigitalPax', 'Acte_Auto_Doma']:
         lista_f = [x for x in aprobate if x['firma'] == firma]
         if not lista_f: continue
         item = lista_f[azi_idx % len(lista_f)]
         actualizeaza_site(firma, item['titlu'], item['text'])
-        raport.append(f'• {firma}: {item["titlu"]} (Site + Cloud OK)')
+        raport.append(f'• {firma}: {item["titlu"]}')
     genereaza_dashboard_3d(False)
-    raport.append('🔗 Raport Vizual 3D: https://raport-doma-dashboard.vercel.app/')
-    payload = json.dumps({'messaging_product':'whatsapp','to':'40746334291','type':'text','text':{'body':'\n'.join(raport)}}).encode()
-    req = urllib.request.Request(f'{GRAPH}/ID_AICI/messages', data=payload, headers={'Authorization':'Bearer TOKEN_AICI','Content-Type':'application/json'})
+    req = urllib.request.Request('https://ntfy.shraport_doma_pax_2026', data='\n'.join(raport).encode('utf-8'), headers={'Title': f'Raport Zilnic Cloud ({datetime.now().strftime("%d.%m.%Y")})', 'Click': 'https://raport-doma-dashboard.vercel.app/', 'Tags': 'bar_chart,white_check_mark'})
     urllib.request.urlopen(req)
-    print('=== CLOUD + MESAJ DIRECT IN CASUTA TA WHATSAPP TRIMIS! ===')
+    print('=== CLOUD + NOTIFICARE PE TELEFON TRIMISA CU SUCCES! ===')
