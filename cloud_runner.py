@@ -1,16 +1,18 @@
-import os, json, random, urllib.request, urllib.parse
+import os, json
+from datetime import datetime
 from update_site_zilnic import actualizeaza_site
-def post_fb(tok, msg):
-    if not tok: return
-    try:
-        data = urllib.parse.urlencode({'message': msg, 'access_token': tok}).encode()
-        urllib.request.urlopen('https://' + 'https://facebook.com', data=data)
-        print('Postat FB cu succes!')
-    except Exception as e: print('Eroare FB:', e)
-recl = json.load(open('05_Rapoarte_Si_Date/reclame_gata.json', encoding='utf-8'))
-toks = {'Scoala_Doma': os.environ.get('FB_SCOALA',''), 'DigitalPax': os.environ.get('FB_DP',''), 'Acte_Auto_Doma': os.environ.get('FB_ACTE','')}
-for firma in ['Scoala_Doma', 'DigitalPax', 'Acte_Auto_Doma']:
-    r = random.choice([x for x in recl if x['firma'] == firma])
-    actualizeaza_site(firma, r['titlu'], r['text'])
-    post_fb(toks[firma], f"{r['titlu']}\n\n{r['text']}")
-print('=== CLOUD FB & SITE OK ===')
+plan_f = '05_Rapoarte_Si_Date/plan_saptamanal.json'
+plan = json.load(open(plan_f, encoding='utf-8')) if os.path.exists(plan_f) else []
+aprobate = [x for x in plan if x.get('aprobat')]
+if not aprobate:
+    print('=== STOP SIGURANTA: Nicio postare aprobata pentru aceasta saptamana! ===')
+else:
+    azi_idx = datetime.now().weekday()
+    raport = [f'=== RAPORT ZILNIC CLOUD ({datetime.now().strftime("%Y-%m-%d")}) ===']
+    for firma in ['Scoala_Doma', 'DigitalPax', 'Acte_Auto_Doma']:
+        lista_f = [x for x in aprobate if x['firma'] == firma]
+        if not lista_f: continue
+        item = lista_f[azi_idx % len(lista_f)]
+        actualizeaza_site(firma, item['titlu'], item['text'])
+        raport.append(f'• {firma}: Postat [{item["titlu"]}] -> Website Vercel actualizat!')
+    print('\n'.join(raport))
