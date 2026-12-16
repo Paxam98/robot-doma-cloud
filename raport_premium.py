@@ -15,7 +15,7 @@ def genereaza_dashboard_3d(deschide_local=False):
         for x in p_z:
             col = '#22d3ee' if x['firma']=='Scoala_Doma' else ('#a855f7' if x['firma']=='DigitalPax' else '#10b981')
             img_src = ('file:///' + os.path.abspath(x['img'].replace('file:///','')).replace('\\','/')) if deschide_local and x.get('img') and os.path.exists(x['img']) else ''
-            img_tag = f'{lt}img src="{img_src}" style="width:100%;height:95px;object-fit:cover;border-radius:10px;margin-bottom:8px;border:1px solid {col}"/{gt}' if img_src else ''
+            img_tag = f'{lt}img src="{img_src}" style="width:100%;height:115px;object-fit:cover;border-radius:10px;margin-bottom:8px;border:1px solid {col}"/{gt}' if img_src else ''
             canale = 'FB+Story • IG+Story • TikTok • Google • Site • WA' if x['firma']=='Scoala_Doma' else ('FB+Story • Google • Site • WA' if x['firma']=='DigitalPax' else 'FB+Story • Google • Site')
             likes, comms = x.get('likes', 0), x.get('comms', 0)
             rasp_c = x.get('raspuns', 'Monitorizat activ')
