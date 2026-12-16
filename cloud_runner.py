@@ -1,4 +1,4 @@
-import os, json, urllib.request
+import os, json, urllib.request, ssl
 from datetime import datetime
 from update_site_zilnic import actualizeaza_site
 from raport_premium import genereaza_dashboard_3d
@@ -27,7 +27,7 @@ if aprobate:
             'Tags': 'bar_chart,white_check_mark'
         }
     )
-    urllib.request.urlopen(req)
+    urllib.request.urlopen(req, context=ssl._create_unverified_context())
     print('=== CLOUD + NOTIFICARE PE TELEFON TRIMISA CU SUCCES! ===')
 else:
     print('Niciun element aprobat in plan_saptamanal.json')
