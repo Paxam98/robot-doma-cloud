@@ -23,7 +23,7 @@ if aprobate:
         data='\n'.join(raport).encode('utf-8'),
         headers={
             'Title': f'Raport Zilnic Cloud ({datetime.now().strftime("%d.%m.%Y")})',
-            'Click': 'https://vercel.app',
+            'Click': 'https://raport-doma-dashboard.vercel.app',
             'Tags': 'bar_chart,white_check_mark'
         }
     )
