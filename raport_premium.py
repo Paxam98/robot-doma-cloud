@@ -1,9 +1,6 @@
 import os, csv, json, base64, io, urllib.request, webbrowser
 from datetime import datetime
-try:
-    from PIL import Image
-except ImportError:
-    Image = None
+from PIL import Image
 def _b64_img(cale):
     if not cale: return ''
     p = cale.replace('file:///', '')
