@@ -2,7 +2,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 STREAMLIT_URLS = [
-    "https://streamlit.app",
+    "https://contractedoma.streamlit.app/",
 ]
 
 def wake_up_apps():
