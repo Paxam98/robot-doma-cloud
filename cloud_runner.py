@@ -38,3 +38,5 @@ if aprobate:
  genereaza_dashboard_3d(False)
  urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/raport_doma_pax_2026",data="\\n".join(rap).encode("utf-8"),headers={"Title":f"Raport Zilnic Cloud ({datetime.now().strftime("%d.%m.%Y")})","Click":"https://raport-doma-dashboard.vercel.app","Tags":"bar_chart,white_check_mark"}),context=ssl._create_unverified_context())
  print("=== GATA CLOUD + MAKE + NOTIFICARE! ===")
+if datetime.now().weekday() in [2,6]:
+ urllib.request.urlopen(urllib.request.Request("https://ntfy.sh",data="Revizuieste pozele si textele pentru urmatoarele zile in Dashboard!".encode("utf-8"),headers={"Title":"Aprobare Plan Postari (Miercuri/Duminica)","Click":"https://vercel.app","Tags":"eyes,calendar"}))
