@@ -36,7 +36,7 @@ def genereaza_dashboard_3d(deschide_local=False):
     out = os.path.abspath('05_Rapoarte_Si_Date/raport_premium.html')
     open(out, 'w', encoding='utf-8').write(html)
     API = 'https://' + 'api.' + 'github.com'
-    tok = os.environ.get('GH_TOKEN') or (open('05_Rapoarte_Si_Date/github_token.txt', encoding='utf-8').read().strip() if os.path.exists('05_Rapoarte_Si_Date/github_token.txt') else '')
+    tok = os.environ.get('GH_TOKEN') or (open('github_token.txt', encoding='utf-8').read().strip() if os.path.exists('github_token.txt') else '')
     if tok:
         hdr = {'Authorization': 'token ' + tok, 'Accept': 'application/vnd.github.v3+json', 'User-Agent': 'CloudBot'}
         for repo in ['raport-doma-dashboard', 'robot-doma-cloud']:
