@@ -1,6 +1,6 @@
 import time
 from playwright.sync_api import sync_playwright
-URLS=["https://contractedoma.streamlit.app/"]
+URLS=["https://contractedoma.streamlit.app/","https://digitalpax.streamlit.app/"]
 with sync_playwright() as p:
  b=p.chromium.launch(headless=True)
  pg=b.new_page()
