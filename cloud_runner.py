@@ -7,7 +7,7 @@ try:
  keep_alive_streamlit.wake() if hasattr(keep_alive_streamlit,"wake") else keep_alive_streamlit.wake_up_apps()
 except Exception as e: print("Keep-alive:",e)
 RAW="https://raw.githubusercontent.com/Paxam98/robot-doma-cloud/main"
-WH="https://hook.eu1.make.com/ved8swt62h44vc79wo50q4uea1kni4bz"
+WH=os.environ.get("MAKE_WEBHOOK") or (open("make_webhook.txt",encoding="utf-8").read().strip() if os.path.exists("make_webhook.txt") else "")
 plan=json.load(open("05_Rapoarte_Si_Date/plan_saptamanal.json",encoding="utf-8")) if os.path.exists("05_Rapoarte_Si_Date/plan_saptamanal.json") else []
 inv=json.load(open("05_Rapoarte_Si_Date/poze_reale_index.json",encoding="utf-8")) if os.path.exists("05_Rapoarte_Si_Date/poze_reale_index.json") else {}
 aprobate=[x for x in plan if x.get("aprobat")]
